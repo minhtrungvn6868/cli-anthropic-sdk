@@ -1,0 +1,86 @@
+{
+  "name": "@cli-anthropic/shared",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./db/schema": {
+      "development": "./src/db/schema.ts",
+      "default": "./dist/db/schema.js"
+    },
+    "./db/client": {
+      "development": "./src/db/client.ts",
+      "default": "./dist/db/client.js"
+    },
+    "./types": {
+      "development": "./src/types/index.ts",
+      "default": "./dist/types/index.js"
+    },
+    "./logger": {
+      "development": "./src/logger.ts",
+      "default": "./dist/logger.js"
+    },
+    "./constants": {
+      "development": "./src/constants.ts",
+      "default": "./dist/constants.js"
+    },
+    "./auth": {
+      "development": "./src/auth/index.ts",
+      "default": "./dist/auth/index.js"
+    },
+    "./auth/api-key": {
+      "development": "./src/auth/api-key.ts",
+      "default": "./dist/auth/api-key.js"
+    },
+    "./adapters": {
+      "development": "./src/adapters/index.ts",
+      "default": "./dist/adapters/index.js"
+    },
+    "./adapters/terminal-claude": {
+      "development": "./src/adapters/terminal-claude.ts",
+      "default": "./dist/adapters/terminal-claude.js"
+    },
+    "./adapters/types": {
+      "development": "./src/adapters/types.ts",
+      "default": "./dist/adapters/types.js"
+    },
+    "./adapters/api-claude-oauth": {
+      "development": "./src/adapters/api-claude-oauth.ts",
+      "default": "./dist/adapters/api-claude-oauth.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^2.1.92",
+    "@anthropic-ai/sdk": "^0.82.0",
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^11.8.1",
+    "drizzle-orm": "^0.39.3",
+    "jose": "^5.9.6",
+    "openai": "^6.33.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.0",
+    "@types/node": "^20.14.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@vitest/coverage-v8": "^3.1.1",
+    "msw": "^2.12.14",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.1"
+  }
+}

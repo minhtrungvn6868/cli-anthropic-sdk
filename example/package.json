@@ -1,0 +1,34 @@
+{
+  "name": "example",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx test.ts",
+    "test:basic": "tsx tests/01-basic.ts",
+    "test:streaming": "tsx tests/02-streaming.ts",
+    "test:vision": "tsx tests/03-vision.ts",
+    "test:tools": "tsx tests/04-tools.ts",
+    "test:thinking": "tsx tests/05-thinking.ts",
+    "test:structured": "tsx tests/06-structured-outputs.ts",
+    "test:multiturn": "tsx tests/07-multi-turn.ts",
+    "test:batches": "tsx tests/08-batches.ts",
+    "test:errors": "tsx tests/09-error-handling.ts",
+    "test:all": "tsx test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.92",
+    "@anthropic-ai/sdk": "^0.82.0",
+    "dotenv": "^17.4.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
