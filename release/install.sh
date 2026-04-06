@@ -90,7 +90,9 @@ API_KEY=$(claude-agent key gen --force | grep -oE 'sk-ant-[A-Za-z0-9_-]+')
 
 echo ""
 echo "     Khởi động server với PM2 trên port $PORT..."
-pm2 start claude-agent --name "claude-agent" -- start --port "$PORT"
+CLAUDE_AGENT_BIN=$(which claude-agent)
+pm2 delete claude-agent 2>/dev/null || true
+pm2 start "$CLAUDE_AGENT_BIN" --name "claude-agent" --interpreter node -- start --port "$PORT"
 pm2 startup 2>/dev/null || true
 pm2 save
 

@@ -2,8 +2,7 @@ import { defineConfig } from 'tsup'
 
 export default defineConfig({
   entry: { index: 'src/index.ts' },
-  outExtension: () => ({ js: '.mjs' }),
-  format: ['esm'],
+  format: ['cjs'],
   outDir: 'dist',
   bundle: true,
   // Bundle workspace package, keep external npm deps

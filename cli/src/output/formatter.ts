@@ -1,24 +1,23 @@
-import chalk from 'chalk';
-import ora, { type Ora } from 'ora';
-
-type ChalkLike = {
-  green(s: string): string;
-  yellow(s: string): string;
-  red(s: string): string;
-  cyan(s: string): string;
-  bold(s: string): string;
-  dim(s: string): string;
+// ANSI color helpers — no external deps needed
+const ESC = '\x1b[';
+const c = {
+  green:  (s: string) => `${ESC}32m${s}${ESC}0m`,
+  yellow: (s: string) => `${ESC}33m${s}${ESC}0m`,
+  red:    (s: string) => `${ESC}31m${s}${ESC}0m`,
+  cyan:   (s: string) => `${ESC}36m${s}${ESC}0m`,
+  bold:   (s: string) => `${ESC}1m${s}${ESC}0m`,
+  dim:    (s: string) => `${ESC}2m${s}${ESC}0m`,
+};
+const noColor = {
+  green:  (s: string) => s,
+  yellow: (s: string) => s,
+  red:    (s: string) => s,
+  cyan:   (s: string) => s,
+  bold:   (s: string) => s,
+  dim:    (s: string) => s,
 };
 
-const identity = (s: string) => s;
-const noColor: ChalkLike = {
-  green: identity,
-  yellow: identity,
-  red: identity,
-  cyan: identity,
-  bold: identity,
-  dim: identity,
-};
+type ColorMap = typeof c;
 
 export interface Spinner {
   succeed(text?: string): void;
@@ -58,12 +57,12 @@ export function createFormatter(opts: FormatterOptions): OutputFormatter {
 // ---------------------------------------------------------------------------
 
 class HumanFormatter implements OutputFormatter {
-  private readonly c: ChalkLike;
+  private readonly c: ColorMap;
   private readonly out: { write(s: string): void };
   private readonly err: { write(s: string): void };
 
   constructor(private readonly opts: FormatterOptions) {
-    this.c = opts.color ? chalk : noColor;
+    this.c = opts.color ? c : noColor;
     this.out = opts.stdout ?? process.stdout;
     this.err = opts.stderr ?? process.stderr;
   }
@@ -106,11 +105,24 @@ class HumanFormatter implements OutputFormatter {
       this.out.write(message + '\n');
       return { succeed: () => {}, fail: () => {}, stop: () => {} };
     }
-    const s: Ora = ora(message).start();
+    // Simple inline spinner using setInterval
+    const frames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+    let i = 0;
+    process.stdout.write(`${frames[0]} ${message}`);
+    const timer = setInterval(() => {
+      i = (i + 1) % frames.length;
+      process.stdout.write(`\r${frames[i]} ${message}`);
+    }, 80);
+
+    const clear = () => {
+      clearInterval(timer);
+      process.stdout.write('\r' + ' '.repeat(message.length + 4) + '\r');
+    };
+
     return {
-      succeed: (text?: string) => s.succeed(text),
-      fail: (text?: string) => s.fail(text),
-      stop: () => s.stop(),
+      succeed: (text?: string) => { clear(); process.stdout.write(this.c.green('\u2713 ') + (text ?? message) + '\n'); },
+      fail:    (text?: string) => { clear(); process.stderr.write(this.c.red('\u2717 ')   + (text ?? message) + '\n'); },
+      stop:    () => clear(),
     };
   }
 

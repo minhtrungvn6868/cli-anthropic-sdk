@@ -2,9 +2,8 @@
   "name": "claude-agent",
   "version": "0.1.0",
   "description": "Local Anthropic-compatible API proxy powered by claude CLI",
-  "type": "module",
   "bin": {
-    "claude-agent": "./dist/index.mjs"
+    "claude-agent": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -20,10 +19,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
     "@hono/node-server": "^1.13.7",
-    "chalk": "^5.3.0",
     "commander": "^12.1.0",
     "hono": "^4.7.5",
-    "ora": "^8.1.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
